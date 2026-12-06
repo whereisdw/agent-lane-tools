@@ -129,6 +129,12 @@ Prints `PROGRESS`, `NO_PROGRESS k/N`, or `STALLED N` (exit 5).
 - The Stop hook uses `SIGALRM` and `os.kill`; Windows is not supported.
 - `lane-watch wait` polls (default every 5 s); it is not an inotify/FSEvents watcher.
 
+## Tested environments
+
+- macOS (Apple silicon), Python 3.13, Claude Code CLI: unit tests plus real `claude -p` runs (read-only task: 0 side effects; file-writing task: side effect detected and fallback blocked), and the Stop hook blocking once via `--plugin-dir`.
+- Codex CLI and Gemini CLI: parsed from their documented JSON output formats with fixed test inputs only. Not yet run end to end.
+- Linux: not tested yet. Windows: not supported.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
