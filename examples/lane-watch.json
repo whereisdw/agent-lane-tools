@@ -1,0 +1,5 @@
+{
+  "lanes": [
+    { "name": "reviews", "dir": "out/reviews", "pending": "*.pending" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "description": "lane-watch: block the turn from ending while handed-off work is pending and unwatched",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/bin/lane-watch\" stop-hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

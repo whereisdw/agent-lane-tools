@@ -1,0 +1,14 @@
+{
+  "name": "agent-lane-tools",
+  "description": "safe-fallback and lane-watch for unattended AI coding agents",
+  "owner": {
+    "name": "agent-lane-tools contributors"
+  },
+  "plugins": [
+    {
+      "name": "agent-lane-tools",
+      "source": "./",
+      "description": "safe-fallback and lane-watch for unattended AI coding agents"
+    }
+  ]
+}

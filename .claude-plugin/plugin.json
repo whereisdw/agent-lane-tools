@@ -1,0 +1,20 @@
+{
+  "name": "agent-lane-tools",
+  "version": "0.1.0",
+  "description": "safe-fallback (no duplicate runs when an AI CLI fails mid-task) and lane-watch (token-free waiting plus a Stop hook that keeps handed-off work watched)",
+  "author": {
+    "name": "agent-lane-tools contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "gemini",
+    "fallback",
+    "hooks",
+    "background-jobs"
+  ],
+  "network": {
+    "hosts": []
+  }
+}
