@@ -135,4 +135,4 @@ MIT, see [LICENSE](LICENSE).
 
 ---
 
-Related: Lidnight <!-- TODO: link and wording pending review -->
+Related: [Lidnight](https://lidnight.app/en/?from=github), a Mac menu bar app that keeps Claude Code and Codex running with the lid closed, picks sessions back up after a limit resets, and lets you approve prompts from your phone.
