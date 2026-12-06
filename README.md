@@ -12,7 +12,7 @@ Python 3.10+ standard library only. macOS and Linux.
 ### Option A: git clone (no package manager)
 
 ```sh
-git clone <repo-url> agent-lane-tools
+git clone https://github.com/whereisdw/agent-lane-tools.git
 cd agent-lane-tools
 export PATH="$PWD/bin:$PATH"     # or: ln -s "$PWD"/bin/* ~/.local/bin/
 safe-fallback --help
@@ -24,7 +24,7 @@ lane-watch --help
 The repository is also a Claude Code plugin and a one-plugin marketplace. Installing it registers the `Stop` hook and puts `safe-fallback` and `lane-watch` on the `PATH` of Claude's Bash tool.
 
 ```sh
-claude plugin marketplace add <repo-url-or-local-path>
+claude plugin marketplace add whereisdw/agent-lane-tools
 claude plugin install agent-lane-tools@agent-lane-tools
 ```
 
