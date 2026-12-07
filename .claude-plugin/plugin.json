@@ -1,5 +1,6 @@
 {
   "name": "agent-lane-tools",
+  "displayName": "Agent Lane Tools",
   "version": "0.1.0",
   "description": "safe-fallback (no duplicate runs when an AI CLI fails mid-task) and lane-watch (token-free waiting plus a Stop hook that keeps handed-off work watched)",
   "author": {
@@ -16,5 +17,7 @@
   ],
   "network": {
     "hosts": []
-  }
+  },
+  "homepage": "https://github.com/whereisdw/agent-lane-tools",
+  "repository": "https://github.com/whereisdw/agent-lane-tools"
 }

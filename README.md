@@ -114,6 +114,17 @@ The hook (installed by the plugin, or add `python3 /path/to/scripts/lane-watch s
 - lets the stop through on any error, bad config or after 2 seconds;
 - is disabled with `LANE_WATCH=0`.
 
+### What the plugin's Stop hook does on your machine
+
+The only component the plugin installs is one `Stop` command hook: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lane-watch" stop-hook` (source: `src/agent_lane_tools/lane_watch.py`, functions `hook_decision` and `cmd_stop_hook`). When Claude is about to end a turn it:
+
+- reads the hook input JSON from stdin (`cwd`, `stop_hook_active`, `agent_id`, `background_tasks`);
+- looks for `.lane-watch.json` from `cwd` upwards (or `LANE_WATCH_CONFIG`) and, if none exists, exits without output;
+- lists file names in the lane directories that config names, and checks whether the pid in any `.lane-watch.<pid>.pid` file is still alive (`os.kill(pid, 0)`, which sends no signal, and `ps -o stat= -p <pid>`);
+- prints at most one `{"decision": "block", "reason": ...}` line.
+
+It writes no files, makes no network connections, reads no file contents other than the config, sends no telemetry, and stops itself after 2 seconds. Nothing it does leaves your machine. `safe-fallback` and the other `lane-watch` subcommands run only when you call them yourself.
+
 ### Stop after N checks without progress
 
 For cron jobs or loops that keep feeding an agent:
