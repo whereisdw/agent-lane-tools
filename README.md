@@ -5,15 +5,26 @@ Two small, dependency-free tools for running AI coding agents unattended:
 - **safe-fallback** stops a "try Claude, then Codex, then Gemini" chain from running the same task twice: if an attempt failed *after* it already edited files or ran commands, the chain halts (exit 6) instead of handing the half-done task to the next CLI.
 - **lane-watch** waits for handed-off work without spending model tokens, and ships a Claude Code `Stop` hook that keeps the agent from ending its turn while handed-off work is pending and nothing is watching it.
 
-Python 3.10+ standard library only. macOS and Linux.
+## Install (Claude Code Plugin)
+
+```sh
+claude plugin marketplace add whereisdw/agent-lane-tools && claude plugin install agent-lane-tools@agent-lane-tools
+```
 
 ![safe-fallback and lane-watch demo](docs/demo.gif)
 
 _Demo uses mock `claude`/`codex` commands so it runs offline; recorded with [docs/record_demo.sh](docs/record_demo.sh)._
 
-## Install
+## What It Does and What It Does Not Do
 
-### Option A: git clone (no package manager)
+- **Runs locally only**: Reads local job state files and invokes only the AI CLI command you configure as a subprocess.
+- **No network calls**: no telemetry or analytics, and `network.hosts` is empty in `.claude-plugin/plugin.json`.
+- **No credential access**: reads only `LANE_WATCH_*` and `XDG_STATE_HOME` from the environment.
+- **MIT licensed**: Python 3.10+ standard library only (`safe-fallback`, `lane-watch`), macOS and Linux.
+
+## Install CLI (Optional)
+
+The plugin above registers the `Stop` hook via `scripts/lane-watch`. To also add `safe-fallback` and `lane-watch` to your shell `PATH` (no package manager required; `pip` and `uv tool install` also work):
 
 ```sh
 git clone https://github.com/whereisdw/agent-lane-tools.git
@@ -21,15 +32,6 @@ cd agent-lane-tools
 export PATH="$PWD/scripts:$PATH"     # or: ln -s "$PWD"/scripts/* ~/.local/bin/
 safe-fallback --help
 lane-watch --help
-```
-
-### Option B: Claude Code plugin
-
-The repository is also a Claude Code plugin and a one-plugin marketplace. Installing it registers the `Stop` hook via `scripts/lane-watch`; use Option A (or `pip` / `uv tool install`) to add `safe-fallback` and `lane-watch` to your shell `PATH`.
-
-```sh
-claude plugin marketplace add whereisdw/agent-lane-tools
-claude plugin install agent-lane-tools@agent-lane-tools
 ```
 
 ### Running the tests
