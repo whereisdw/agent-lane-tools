@@ -28,8 +28,8 @@ TOOL_BIN="$TMP_ROOT/tools"
 CAST_FILE="$TMP_ROOT/demo.cast"
 
 mkdir -p "$DEMO_HOME" "$WORK_DIR/out/reviews" "$MOCK_BIN" "$TOOL_BIN"
-ln -s "$REPO_ROOT/bin/safe-fallback" "$TOOL_BIN/safe-fallback"
-ln -s "$REPO_ROOT/bin/lane-watch" "$TOOL_BIN/lane-watch"
+ln -s "$REPO_ROOT/scripts/safe-fallback" "$TOOL_BIN/safe-fallback"
+ln -s "$REPO_ROOT/scripts/lane-watch" "$TOOL_BIN/lane-watch"
 
 cat > "$MOCK_BIN/claude" <<'EOF'
 #!/usr/bin/env python3

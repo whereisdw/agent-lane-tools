@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/bin/lane-watch\" stop-hook",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/lane-watch\" stop-hook",
             "timeout": 5
           }
         ]

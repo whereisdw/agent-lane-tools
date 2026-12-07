@@ -8,7 +8,7 @@ import pytest
 from agent_lane_tools import safe_fallback as sf
 
 ROOT = Path(__file__).resolve().parents[1]
-BIN = ROOT / "bin" / "safe-fallback"
+BIN = ROOT / "scripts" / "safe-fallback"
 
 
 def jl(*events):

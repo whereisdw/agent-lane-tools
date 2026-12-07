@@ -8,7 +8,7 @@ from pathlib import Path
 from agent_lane_tools import lane_watch as lw
 
 ROOT = Path(__file__).resolve().parents[1]
-BIN = ROOT / "bin" / "lane-watch"
+BIN = ROOT / "scripts" / "lane-watch"
 
 
 def run(args, cwd, stdin=None, env=None, timeout=30):
@@ -181,4 +181,4 @@ def test_plugin_files_are_valid_json():
     for p in [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "hooks/hooks.json"]:
         json.loads((ROOT / p).read_text())
     hooks = json.loads((ROOT / "hooks/hooks.json").read_text())
-    assert "${CLAUDE_PLUGIN_ROOT}/bin/lane-watch" in hooks["hooks"]["Stop"][0]["hooks"][0]["command"]
+    assert "${CLAUDE_PLUGIN_ROOT}/scripts/lane-watch" in hooks["hooks"]["Stop"][0]["hooks"][0]["command"]

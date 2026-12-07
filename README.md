@@ -18,14 +18,14 @@ _Demo uses mock `claude`/`codex` commands so it runs offline; recorded with [doc
 ```sh
 git clone https://github.com/whereisdw/agent-lane-tools.git
 cd agent-lane-tools
-export PATH="$PWD/bin:$PATH"     # or: ln -s "$PWD"/bin/* ~/.local/bin/
+export PATH="$PWD/scripts:$PATH"     # or: ln -s "$PWD"/scripts/* ~/.local/bin/
 safe-fallback --help
 lane-watch --help
 ```
 
 ### Option B: Claude Code plugin
 
-The repository is also a Claude Code plugin and a one-plugin marketplace. Installing it registers the `Stop` hook and puts `safe-fallback` and `lane-watch` on the `PATH` of Claude's Bash tool.
+The repository is also a Claude Code plugin and a one-plugin marketplace. Installing it registers the `Stop` hook via `scripts/lane-watch`; use Option A (or `pip` / `uv tool install`) to add `safe-fallback` and `lane-watch` to your shell `PATH`.
 
 ```sh
 claude plugin marketplace add whereisdw/agent-lane-tools
@@ -107,7 +107,7 @@ Create `.lane-watch.json` in the project (searched upwards from the session's wo
 
 Convention: when you hand work off, create `out/reviews/job1.pending`; whoever does the work writes `out/reviews/job1.done` (and optionally `job1.md`). When Claude tries to stop while a `.pending` marker has no matching `.done` and no `lane-watch wait` is watching that directory, the hook returns `{"decision": "block", "reason": "..."}` telling Claude to start the waiter first.
 
-The hook (installed by the plugin, or add `python3 /path/to/bin/lane-watch stop-hook` as a `Stop` command hook yourself):
+The hook (installed by the plugin, or add `python3 /path/to/scripts/lane-watch stop-hook` as a `Stop` command hook yourself):
 
 - never blocks twice in a row (`stop_hook_active`), never blocks subagents;
 - treats a running `lane-watch wait` as a watcher (pid file in the lane dir, or a running background task);
