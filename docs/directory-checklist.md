@@ -7,10 +7,10 @@ _점검일: 2026-12-07 · 기준 CLI: `2.1.337 (Claude Code)` · 근거 1차 문
 ## 1. 로컬 CLI 검증 실측 결과 (`claude plugin validate`)
 
 ```text
-$ claude plugin validate /Users/dawon/Developer/agent-lane-tools
+$ claude plugin validate .
 -> ✔ Validation passed with warnings (exit 0)
 
-$ claude plugin validate --strict /Users/dawon/Developer/agent-lane-tools
+$ claude plugin validate --strict .
 -> ✘ Validation failed (--strict treats warnings as errors) (exit 1)
 ```
 
