@@ -7,6 +7,10 @@ Two small, dependency-free tools for running AI coding agents unattended:
 
 Python 3.10+ standard library only. macOS and Linux.
 
+![safe-fallback and lane-watch demo](docs/demo.gif)
+
+_Demo uses mock `claude`/`codex` commands so it runs offline; recorded with [docs/record_demo.sh](docs/record_demo.sh)._
+
 ## Install
 
 ### Option A: git clone (no package manager)
