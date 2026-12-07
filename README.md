@@ -1,38 +1,56 @@
 # agent-lane-tools
 
-Two small, dependency-free tools for running AI coding agents unattended:
+Two tools for running AI coding agents unattended:
 
-- **safe-fallback** stops a "try Claude, then Codex, then Gemini" chain from running the same task twice: if an attempt failed *after* it already edited files or ran commands, the chain halts (exit 6) instead of handing the half-done task to the next CLI.
-- **lane-watch** waits for handed-off work without spending model tokens, and ships a Claude Code `Stop` hook that keeps the agent from ending its turn while handed-off work is pending and nothing is watching it.
+- **safe-fallback**: halts a CLI fallback chain (exit 6) if a failed attempt already caused side effects.
+- **lane-watch**: waits for background jobs without tokens and stops Claude Code from exiting with unwatched pending work.
 
-## Install (Claude Code Plugin)
+Tested end to end on macOS with Claude Code CLI. Codex and Gemini CLIs are parser-tested with fixed inputs only; Linux is not tested; Windows is not supported.
+
+## Install
+
+Installing the Claude Code plugin adds only the `lane-watch` `Stop` hook; `safe-fallback` and the `lane-watch` CLI are installed separately via the CLI command below.
+
+### 1. Claude Code Plugin (`lane-watch` Stop hook only)
 
 ```sh
 claude plugin marketplace add whereisdw/agent-lane-tools && claude plugin install agent-lane-tools@agent-lane-tools
 ```
 
-![safe-fallback and lane-watch demo](docs/demo.gif)
+Add `.lane-watch.json` in your project root (or set `LANE_WATCH_CONFIG`) so the hook knows which lane directories to check:
 
-_Demo uses mock `claude`/`codex` commands so it runs offline; recorded with [docs/record_demo.sh](docs/record_demo.sh)._
+```json
+{
+  "lanes": [{ "name": "reviews", "dir": "out/reviews", "pending": "*.pending" }]
+}
+```
 
-## What It Does and What It Does Not Do
+Without `.lane-watch.json` in the project (or a parent directory), the `Stop` hook exits 0 with no output and lets the turn end.
 
-- **Runs locally only**: Reads local job state files and invokes only the AI CLI command you configure as a subprocess.
-- **No network calls**: no telemetry or analytics, and `network.hosts` is empty in `.claude-plugin/plugin.json`.
-- **No credential access**: reads only `LANE_WATCH_*` and `XDG_STATE_HOME` from the environment.
-- **MIT licensed**: Python 3.10+ standard library only (`safe-fallback`, `lane-watch`), macOS and Linux.
-
-## Install CLI (Optional)
-
-The plugin above registers the `Stop` hook via `scripts/lane-watch`. To also add `safe-fallback` and `lane-watch` to your shell `PATH` (no package manager required; `pip` and `uv tool install` also work):
+### 2. CLI (`safe-fallback` and `lane-watch`)
 
 ```sh
-git clone https://github.com/whereisdw/agent-lane-tools.git
-cd agent-lane-tools
-export PATH="$PWD/scripts:$PATH"     # or: ln -s "$PWD"/scripts/* ~/.local/bin/
+uv tool install git+https://github.com/whereisdw/agent-lane-tools.git
+```
+
+Or inside a Python virtual environment: `pip install git+https://github.com/whereisdw/agent-lane-tools.git`. Without a package manager, clone the repo and add `scripts/` to `PATH`.
+
+```sh
 safe-fallback --help
 lane-watch --help
 ```
+
+![safe-fallback and lane-watch demo](docs/demo.gif)
+
+_Mock demo: recorded with stub `claude`/`codex` commands in [docs/record_demo.sh](docs/record_demo.sh), not live CLI runs._
+
+## What It Does and What It Does Not Do
+
+- **Runs locally only**: reads local job state files and invokes only the AI CLI command you configure as a subprocess.
+- **No network calls**: no telemetry or analytics, and `network.hosts` is empty in `.claude-plugin/plugin.json`.
+- **No credential access**: reads only `LANE_WATCH_*` and `XDG_STATE_HOME` from the environment.
+- **Verified scope**: tested end to end on macOS with Claude Code CLI; Codex and Gemini CLIs are parser-tested with fixed inputs only; Linux is not tested; Windows is not supported.
+- **MIT licensed**: Python 3.10+ standard library only (`safe-fallback`, `lane-watch`).
 
 ### Running the tests
 
@@ -101,11 +119,7 @@ Exit codes: 0 done, 2 timeout, 5 stalled, 64 usage error. Markers already report
 
 ### Stop hook: do not end the turn with unwatched work
 
-Create `.lane-watch.json` in the project (searched upwards from the session's working directory, or set `LANE_WATCH_CONFIG`):
-
-```json
-{ "lanes": [ { "name": "reviews", "dir": "out/reviews", "pending": "*.pending" } ] }
-```
+Using `.lane-watch.json` in the project (searched upwards from the session's working directory, or set `LANE_WATCH_CONFIG`; see [Install](#install) and [examples/lane-watch.json](examples/lane-watch.json)):
 
 Convention: when you hand work off, create `out/reviews/job1.pending`; whoever does the work writes `out/reviews/job1.done` (and optionally `job1.md`). When Claude tries to stop while a `.pending` marker has no matching `.done` and no `lane-watch wait` is watching that directory, the hook returns `{"decision": "block", "reason": "..."}` telling Claude to start the waiter first.
 
